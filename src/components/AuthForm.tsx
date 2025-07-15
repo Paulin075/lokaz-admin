@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -9,6 +9,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Shield, Mail, Lock, User, Phone, AlertCircle, CheckCircle } from "lucide-react"
 import { supabase } from "@/lib/supabase"
 import { useToast } from "@/hooks/use-toast"
+import { useAuth } from "@/context/AuthContext"
+import { useNavigate } from "react-router-dom"
 
 type AuthMode = 'signin' | 'signup'
 
@@ -17,6 +19,8 @@ export function AuthForm() {
   const [loading, setLoading] = useState(false)
   const [adminCount, setAdminCount] = useState<number | null>(null)
   const { toast } = useToast()
+  const { setUser } = useAuth()
+  const navigate = useNavigate()
 
   const [formData, setFormData] = useState({
     email: '',
@@ -128,8 +132,9 @@ export function AuthForm() {
         description: `Bienvenue ${data.prenom} ${data.nom}`,
       })
 
-      // Ici vous pourriez rediriger vers le dashboard
-      console.log("Utilisateur connecté:", data)
+      // Sauvegarder l'utilisateur et rediriger
+      setUser(data)
+      navigate("/dashboard")
 
     } catch (error: any) {
       toast({
@@ -143,9 +148,9 @@ export function AuthForm() {
   }
 
   // Charger le nombre d'admins au montage du composant
-  useState(() => {
+  useEffect(() => {
     checkAdminCount()
-  })
+  }, [])
 
   return (
     <div className="min-h-screen bg-gradient-hero flex items-center justify-center p-6">

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ShieldCheck, Users, Building2, BarChart3, MessageSquare, Settings } from "lucide-react"
+import { HouseCarousel } from "@/components/HouseCarousel"
 import heroImage from "@/assets/lokaz-hero.jpg"
 
 export function Hero() {
@@ -50,6 +51,14 @@ export function Hero() {
               En savoir plus
             </Button>
           </div>
+        </div>
+
+        {/* House Carousel */}
+        <div className="mb-16">
+          <h2 className="text-2xl md:text-3xl font-bold text-lokaz-white text-center mb-8">
+            Découvrez nos propriétés
+          </h2>
+          <HouseCarousel />
         </div>
 
         {/* Features Grid */}
