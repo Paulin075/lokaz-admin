@@ -2,41 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Lokaz Design System - All colors MUST be HSL */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Lokaz Brand Colors */
+    --lokaz-orange: 33 100% 50%;  /* #ff9900 */
+    --lokaz-white: 0 0% 100%;     /* #ffffff */
+    --lokaz-gray-light: 0 0% 96%; /* #f5f5f5 */
+    --lokaz-gray-dark: 0 0% 13%;  /* #222222 */
+    --lokaz-green: 142 71% 45%;   /* #22c55e */
+    --lokaz-red: 0 84% 60%;       /* #ef4444 */
+    --lokaz-blue: 217 91% 60%;    /* #2563eb */
+    --lokaz-purple: 315 70% 40%;  /* #a21caf */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Design System Tokens */
+    --background: var(--lokaz-white);
+    --foreground: var(--lokaz-gray-dark);
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --card: var(--lokaz-white);
+    --card-foreground: var(--lokaz-gray-dark);
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --popover: var(--lokaz-white);
+    --popover-foreground: var(--lokaz-gray-dark);
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --primary: var(--lokaz-orange);
+    --primary-foreground: var(--lokaz-white);
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --secondary: var(--lokaz-gray-light);
+    --secondary-foreground: var(--lokaz-gray-dark);
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: var(--lokaz-gray-light);
+    --muted-foreground: 0 0% 45%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: var(--lokaz-orange);
+    --accent-foreground: var(--lokaz-white);
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: var(--lokaz-red);
+    --destructive-foreground: var(--lokaz-white);
 
-    --radius: 0.5rem;
+    --success: var(--lokaz-green);
+    --success-foreground: var(--lokaz-white);
+
+    --info: var(--lokaz-blue);
+    --info-foreground: var(--lokaz-white);
+
+    --warning: var(--lokaz-orange);
+    --warning-foreground: var(--lokaz-white);
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: var(--lokaz-orange);
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--lokaz-orange)), hsl(33 100% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--lokaz-orange) / 0.9), hsl(var(--lokaz-blue) / 0.8));
+    --gradient-card: linear-gradient(145deg, hsl(var(--lokaz-white)), hsl(0 0% 98%));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(var(--lokaz-gray-dark) / 0.05);
+    --shadow-md: 0 8px 25px hsl(var(--lokaz-gray-dark) / 0.1);
+    --shadow-lg: 0 20px 50px hsl(var(--lokaz-gray-dark) / 0.15);
+    --shadow-orange: 0 10px 30px hsl(var(--lokaz-orange) / 0.3);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
 

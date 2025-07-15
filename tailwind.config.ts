@@ -24,6 +24,19 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
+				
+				// Lokaz Brand Colors
+				lokaz: {
+					orange: 'hsl(var(--lokaz-orange))',
+					white: 'hsl(var(--lokaz-white))',
+					'gray-light': 'hsl(var(--lokaz-gray-light))',
+					'gray-dark': 'hsl(var(--lokaz-gray-dark))',
+					green: 'hsl(var(--lokaz-green))',
+					red: 'hsl(var(--lokaz-red))',
+					blue: 'hsl(var(--lokaz-blue))',
+					purple: 'hsl(var(--lokaz-purple))',
+				},
+				
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'
@@ -52,6 +65,18 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				success: {
+					DEFAULT: 'hsl(var(--success))',
+					foreground: 'hsl(var(--success-foreground))'
+				},
+				info: {
+					DEFAULT: 'hsl(var(--info))',
+					foreground: 'hsl(var(--info-foreground))'
+				},
+				warning: {
+					DEFAULT: 'hsl(var(--warning))',
+					foreground: 'hsl(var(--warning-foreground))'
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -62,6 +87,17 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				}
+			},
+			backgroundImage: {
+				'gradient-primary': 'var(--gradient-primary)',
+				'gradient-hero': 'var(--gradient-hero)',
+				'gradient-card': 'var(--gradient-card)',
+			},
+			boxShadow: {
+				'lokaz-sm': 'var(--shadow-sm)',
+				'lokaz-md': 'var(--shadow-md)',
+				'lokaz-lg': 'var(--shadow-lg)',
+				'lokaz-orange': 'var(--shadow-orange)',
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
