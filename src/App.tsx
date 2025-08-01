@@ -8,6 +8,14 @@ import { DashboardLayout } from "@/components/DashboardLayout";
 import Index from "./pages/Index";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
+import UsersPage from "./pages/Users";
+import PropertiesPage from "./pages/Properties";
+import ReservationsPage from "./pages/Reservations";
+import MessagesPage from "./pages/Messages";
+import IdentityVerificationPage from "./pages/IdentityVerification";
+import ReportsPage from "./pages/Reports";
+import AnalyticsPage from "./pages/Analytics";
+import SettingsPage from "./pages/Settings";
 
 const queryClient = new QueryClient();
 
@@ -22,13 +30,14 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/dashboard" element={<DashboardLayout />}>
               <Route index element={<Dashboard />} />
-              <Route path="users" element={<div className="p-6">Utilisateurs</div>} />
-              <Route path="properties" element={<div className="p-6">Propriétés</div>} />
-              <Route path="reservations" element={<div className="p-6">Réservations</div>} />
-              <Route path="messages" element={<div className="p-6">Messages</div>} />
-              <Route path="reports" element={<div className="p-6">Signalements</div>} />
-              <Route path="analytics" element={<div className="p-6">Statistiques</div>} />
-              <Route path="settings" element={<div className="p-6">Paramètres</div>} />
+              <Route path="users" element={<UsersPage />} />
+              <Route path="properties" element={<PropertiesPage />} />
+              <Route path="reservations" element={<ReservationsPage />} />
+              <Route path="messages" element={<MessagesPage />} />
+              <Route path="identity-verification" element={<IdentityVerificationPage />} />
+              <Route path="reports" element={<ReportsPage />} />
+              <Route path="analytics" element={<AnalyticsPage />} />
+              <Route path="settings" element={<SettingsPage />} />
             </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

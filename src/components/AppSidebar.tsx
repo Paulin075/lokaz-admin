@@ -36,6 +36,7 @@ const navigationItems = [
   { title: "Messages", url: "/dashboard/messages", icon: MessageSquare },
   { title: "Signalements", url: "/dashboard/reports", icon: AlertTriangle },
   { title: "Statistiques", url: "/dashboard/analytics", icon: BarChart3 },
+  { title: "Vérification d'identité", url: "/dashboard/identity-verification", icon: Shield },
   { title: "Paramètres", url: "/dashboard/settings", icon: Settings },
 ]
 
@@ -53,8 +54,8 @@ export function AppSidebar({ onLogout }: AppSidebarProps) {
 
   const getNavCls = ({ isActive }: { isActive: boolean }) =>
     isActive 
-      ? "bg-lokaz-orange/10 text-lokaz-orange border-r-2 border-lokaz-orange font-medium" 
-      : "hover:bg-lokaz-gray-light/50 text-lokaz-gray-dark/80 hover:text-lokaz-gray-dark"
+      ? "bg-lokaz-orange/20 text-lokaz-orange border-r-4 border-lokaz-orange font-bold shadow-md scale-105 transition-all duration-200"
+      : "hover:bg-lokaz-gray-light/50 text-lokaz-gray-dark/80 hover:text-lokaz-gray-dark transition-all duration-200";
 
   return (
     <Sidebar
@@ -93,7 +94,7 @@ export function AppSidebar({ onLogout }: AppSidebarProps) {
                       end={item.url === '/dashboard'}
                       className={({ isActive }) => getNavCls({ isActive })}
                     >
-                      <item.icon className="h-5 w-5 flex-shrink-0" />
+                      <item.icon className={`h-5 w-5 flex-shrink-0 ${isActive(item.url) ? 'animate-spin-slow' : ''}`} />
                       {!collapsed && <span className="ml-3">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>

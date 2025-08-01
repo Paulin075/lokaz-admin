@@ -1,9 +1,71 @@
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 import { Users, Building2, Calendar, TrendingUp, AlertCircle, DollarSign } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 
 export default function Dashboard() {
+  const [stats, setStats] = useState({
+    users: 0,
+    usersLastMonth: 0,
+    properties: 0,
+    propertiesLastMonth: 0,
+    reservations: 0,
+    reservationsLastMonth: 0,
+    revenus: 0,
+    revenusLastMonth: 0,
+    profilsAVerifier: 0,
+    signalements: 0,
+    reservationsEnAttente: 0,
+  });
+
+  useEffect(() => {
+    fetchStats();
+  }, []);
+
+  async function fetchStats() {
+    // Utilisateurs
+    const { data: users, error: errUsers } = await supabase.from("utilisateurs").select("*");
+    const { data: usersLastMonth } = await supabase.from("utilisateurs").select("*").gte("date_creation", getLastMonthDate());
+    // Propriétés
+    const { data: properties } = await supabase.from("chambres").select("*");
+    const { data: propertiesLastMonth } = await supabase.from("chambres").select("*").gte("id", 0); // TODO: remplacer par date si dispo
+    // Réservations
+    const { data: reservations } = await supabase.from("reservations").select("*");
+    const { data: reservationsLastMonth } = await supabase.from("reservations").select("*").gte("date_debut", getLastMonthDate());
+    // Revenus (somme des factures payées)
+    const { data: factures } = await supabase.from("factures").select("*").eq("statut_paiement", "payé");
+    const revenus = factures?.reduce((acc, f) => acc + (f.total_a_payer || 0), 0) || 0;
+    // Profils à vérifier
+    const profilsAVerifier = users?.filter(u => !u.is_confirmed).length || 0;
+    // Signalements (TODO: à adapter si table signalements)
+    const { data: messages } = await supabase.from("messages").select("*");
+    const signalements = messages?.filter(m => m.lu === false).length || 0;
+    // Réservations en attente
+    const reservationsEnAttente = reservations?.filter(r => r.statut === "en_attente").length || 0;
+
+    setStats({
+      users: users?.length || 0,
+      usersLastMonth: usersLastMonth?.length || 0,
+      properties: properties?.length || 0,
+      propertiesLastMonth: propertiesLastMonth?.length || 0,
+      reservations: reservations?.length || 0,
+      reservationsLastMonth: reservationsLastMonth?.length || 0,
+      revenus,
+      revenusLastMonth: 0, // TODO: calcul revenus du mois dernier
+      profilsAVerifier,
+      signalements,
+      reservationsEnAttente,
+    });
+  }
+
+  function getLastMonthDate() {
+    const d = new Date();
+    d.setMonth(d.getMonth() - 1);
+    return d.toISOString().split("T")[0];
+  }
+
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
@@ -24,9 +86,9 @@ export default function Dashboard() {
             <Users className="h-4 w-4 text-lokaz-orange" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-lokaz-gray-dark">1,234</div>
+            <div className="text-2xl font-bold text-lokaz-gray-dark">{stats.users.toLocaleString()}</div>
             <p className="text-xs text-success">
-              +12% depuis le mois dernier
+              +{stats.usersLastMonth} depuis le mois dernier
             </p>
           </CardContent>
         </Card>
@@ -39,9 +101,9 @@ export default function Dashboard() {
             <Building2 className="h-4 w-4 text-lokaz-blue" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-lokaz-gray-dark">567</div>
+            <div className="text-2xl font-bold text-lokaz-gray-dark">{stats.properties.toLocaleString()}</div>
             <p className="text-xs text-success">
-              +8% depuis le mois dernier
+              +{stats.propertiesLastMonth} depuis le mois dernier
             </p>
           </CardContent>
         </Card>
@@ -54,9 +116,9 @@ export default function Dashboard() {
             <Calendar className="h-4 w-4 text-purple-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-lokaz-gray-dark">890</div>
+            <div className="text-2xl font-bold text-lokaz-gray-dark">{stats.reservations.toLocaleString()}</div>
             <p className="text-xs text-success">
-              +23% depuis le mois dernier
+              +{stats.reservationsLastMonth} depuis le mois dernier
             </p>
           </CardContent>
         </Card>
@@ -69,9 +131,9 @@ export default function Dashboard() {
             <DollarSign className="h-4 w-4 text-success" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-lokaz-gray-dark">€45,230</div>
+            <div className="text-2xl font-bold text-lokaz-gray-dark">{stats.revenus.toLocaleString('fr-FR', { style: 'currency', currency: 'XOF' })}</div>
             <p className="text-xs text-success">
-              +15% depuis le mois dernier
+              +{stats.revenusLastMonth} depuis le mois dernier
             </p>
           </CardContent>
         </Card>
@@ -92,7 +154,7 @@ export default function Dashboard() {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium text-lokaz-gray-dark">3 profils à vérifier</p>
+                <p className="font-medium text-lokaz-gray-dark">{stats.profilsAVerifier} profils à vérifier</p>
                 <p className="text-sm text-lokaz-gray-dark/70">Nouveaux utilisateurs</p>
               </div>
               <Badge variant="secondary" className="bg-lokaz-orange/10 text-lokaz-orange">
@@ -101,7 +163,7 @@ export default function Dashboard() {
             </div>
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium text-lokaz-gray-dark">5 signalements en attente</p>
+                <p className="font-medium text-lokaz-gray-dark">{stats.signalements} signalements en attente</p>
                 <p className="text-sm text-lokaz-gray-dark/70">Messages et propriétés</p>
               </div>
               <Badge variant="secondary" className="bg-yellow-500/10 text-yellow-600">
@@ -110,7 +172,7 @@ export default function Dashboard() {
             </div>
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium text-lokaz-gray-dark">12 réservations en attente</p>
+                <p className="font-medium text-lokaz-gray-dark">{stats.reservationsEnAttente} réservations en attente</p>
                 <p className="text-sm text-lokaz-gray-dark/70">Confirmations requises</p>
               </div>
               <Badge variant="secondary" className="bg-lokaz-blue/10 text-lokaz-blue">
@@ -131,6 +193,7 @@ export default function Dashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            {/* TODO: rendre ces stats dynamiques si possible */}
             <div className="space-y-2">
               <div className="flex justify-between text-sm">
                 <span className="text-lokaz-gray-dark/70">Taux d'occupation</span>
